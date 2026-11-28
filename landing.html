@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Zombie Subscription Tracker — Stop Paying for Forgotten Subscriptions</title>
+<meta name="description" content="A Firefox subscription tracker that watches which web tools you actually use, flags zombie subscriptions and forgotten recurring charges, and totals the wasted spend. $15/month after a 7-day free trial.">
+<style>
+  :root {
+    --navy: #0a2540;
+    --navy-dark: #071a2e;
+    --teal: #0e7a6d;
+    --teal-bright: #17a398;
+    --ink: #1a2b3c;
+    --muted: #5b7186;
+    --paper: #ffffff;
+    --wash: #eef4f3;
+  }
+  * { box-sizing: border-box; }
+  body { font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif; margin: 0; background: var(--paper); color: var(--ink); }
+  a { color: var(--teal); }
+
+  header { background: var(--navy); }
+  .bar { max-width: 960px; margin: 0 auto; padding: 16px 24px; display: flex; align-items: center; gap: 12px; }
+  .brand { color: #fff; font-weight: 700; font-size: 18px; letter-spacing: .2px; }
+  .bar .spacer { flex: 1; }
+  .btn { display: inline-block; background: var(--teal); color: #fff; text-decoration: none; font-weight: 600;
+         padding: 12px 22px; border-radius: 8px; font-size: 16px; }
+  .btn:hover { background: var(--teal-bright); }
+  .btn.small { padding: 9px 16px; font-size: 14px; }
+
+  .hero { background: var(--navy); color: #fff; padding: 24px 24px 64px; }
+  .hero-inner { max-width: 960px; margin: 0 auto; text-align: center; }
+  .hero h1 { font-size: 40px; line-height: 1.15; margin: 24px 0 16px; }
+  .hero h1 .accent { color: #2dd4bf; }
+  .hero p { font-size: 19px; line-height: 1.6; color: #c9d8e4; max-width: 680px; margin: 0 auto 28px; }
+  .hero .fineprint { font-size: 14px; color: #8fa6ba; margin-top: 14px; }
+
+  main { max-width: 960px; margin: 0 auto; padding: 0 24px; }
+  section { padding: 48px 0 8px; }
+  h2 { color: var(--navy); font-size: 27px; margin: 0 0 12px; }
+  p, li { line-height: 1.65; font-size: 17px; }
+  .lead { color: var(--ink); max-width: 720px; }
+
+  .steps { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; margin-top: 20px; }
+  .step { background: var(--wash); border-radius: 12px; padding: 22px; }
+  .step .num { display: inline-block; background: var(--teal); color: #fff; font-weight: 700; width: 30px; height: 30px;
+               line-height: 30px; text-align: center; border-radius: 50%; margin-bottom: 10px; }
+  .step h3 { margin: 0 0 8px; color: var(--navy); font-size: 18px; }
+  .step p { margin: 0; font-size: 15.5px; }
+
+  .features { display: grid; grid-template-columns: repeat(2, 1fr); gap: 18px; margin-top: 20px; }
+  .feature { border: 1px solid #dbe5ec; border-radius: 12px; padding: 22px; }
+  .feature h3 { margin: 0 0 8px; color: var(--navy); font-size: 18px; }
+  .feature p { margin: 0; font-size: 15.5px; color: var(--ink); }
+
+  .privacy { background: var(--wash); border-radius: 12px; padding: 26px; margin-top: 24px; }
+  .privacy h2 { font-size: 23px; }
+
+  .price { text-align: center; background: var(--navy); color: #fff; border-radius: 14px; padding: 40px 24px; margin: 48px 0; }
+  .price h2 { color: #fff; margin-bottom: 6px; }
+  .price .amount { font-size: 44px; font-weight: 800; margin: 8px 0 2px; }
+  .price .amount span { font-size: 19px; font-weight: 500; color: #c9d8e4; }
+  .price p { color: #c9d8e4; max-width: 560px; margin: 10px auto 24px; }
+
+  footer { border-top: 1px solid #dbe5ec; margin-top: 8px; }
+  .foot { max-width: 960px; margin: 0 auto; padding: 26px 24px 40px; color: var(--muted); font-size: 14.5px;
+          display: flex; gap: 18px; flex-wrap: wrap; }
+  .foot .spacer { flex: 1; }
+
+  @media (max-width: 720px) {
+    .steps, .features { grid-template-columns: 1fr; }
+    .hero h1 { font-size: 31px; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="bar">
+    <svg width="34" height="34" viewBox="0 0 48 48" aria-hidden="true">
+      <rect x="6" y="12" width="30" height="22" rx="4" fill="none" stroke="#2dd4bf" stroke-width="3"/>
+      <line x1="6" y1="20" x2="36" y2="20" stroke="#2dd4bf" stroke-width="3"/>
+      <circle cx="32" cy="30" r="8" fill="none" stroke="#2dd4bf" stroke-width="3"/>
+      <line x1="38" y1="36" x2="44" y2="42" stroke="#2dd4bf" stroke-width="3" stroke-linecap="round"/>
+    </svg>
+    <span class="brand">Zombie Subscription Tracker</span>
+    <span class="spacer"></span>
+    <a class="btn small" href="https://addons.mozilla.org/en-US/firefox/addon/zombie-subscription-tracker/">Add to Firefox</a>
+  </div>
+  <div class="hero">
+    <div class="hero-inner">
+      <h1>Stop paying for <span class="accent">zombie subscriptions</span>.</h1>
+      <p>Every recurring charge starts out useful — then the project ends, the trial rolls over, the tool gets replaced, and the charge keeps coming. Zombie Subscription Tracker watches which web tools you actually use, flags the subscriptions that have gone quiet, and shows you the wasted spend, so you can cancel with confidence.</p>
+      <a class="btn" href="https://addons.mozilla.org/en-US/firefox/addon/zombie-subscription-tracker/">Add to Firefox — start the free trial</a>
+      <div class="fineprint">7-day free trial, then $15/month. No bank or card connection — it never asks for your banking login.</div>
+    </div>
+  </div>
+</header>
+
+<main>
+  <section>
+    <h2>The charges you forgot you had</h2>
+    <p class="lead">Forgotten subscriptions are hard to spot because nothing ever goes wrong — the tool just quietly stops being opened while the recurring charge rolls on. Bank statements show you the charge, not whether you still use the thing. This tracker works from the other side: your actual usage. If a paid tool hasn't been used in 30 days, it's a zombie — and zombies get flagged, with their monthly cost added to your wasted-spend total.</p>
+  </section>
+
+  <section>
+    <h2>How it works</h2>
+    <div class="steps">
+      <div class="step">
+        <span class="num">1</span>
+        <h3>Install &amp; sign up</h3>
+        <p>Add the extension to Firefox and create your free account — email and password, right in the extension popup.</p>
+      </div>
+      <div class="step">
+        <span class="num">2</span>
+        <h3>Browse normally</h3>
+        <p>While you're logged in, it records your real active time on the web tools and SaaS apps you use — domain names and active minutes only, never page content.</p>
+      </div>
+      <div class="step">
+        <span class="num">3</span>
+        <h3>See your zombies</h3>
+        <p>Open the dashboard: your activity per tool, the subscriptions that have gone quiet, and what the dead ones cost you each month. Then cancel at the provider.</p>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <h2>What you get</h2>
+    <div class="features">
+      <div class="feature">
+        <h3>Zombie detection</h3>
+        <p>Paid tools with no real usage in the last 30 days are identified from your actual activity — named in your activity log, with the cost counted against you.</p>
+      </div>
+      <div class="feature">
+        <h3>Wasted-spend total</h3>
+        <p>The monthly cost of your forgotten subscriptions, added up in dollars in the dashboard (for tools in the tracker's price database).</p>
+      </div>
+      <div class="feature">
+        <h3>Real activity log</h3>
+        <p>Active minutes per tool — not guesses, not surveys. Walk into renewal talks with numbers, not hunches.</p>
+      </div>
+      <div class="feature">
+        <h3>Shadow IT alerts</h3>
+        <p>Unapproved apps being used get surfaced early, before they become a security or compliance problem.</p>
+      </div>
+    </div>
+
+    <div class="privacy">
+      <h2>Private by design</h2>
+      <p>The tracker records domain names and active minutes only — never page content, full URLs, keystrokes, or screenshots — and only while you're logged in. Log out any time to stop tracking. Read the full <a href="https://gdubrobb-bit.github.io/zombie-subscription-tracker/">privacy policy</a>.</p>
+    </div>
+  </section>
+
+  <div class="price">
+    <h2>One cancelled zombie can pay for this for months</h2>
+    <div class="amount">$15<span>/month</span></div>
+    <p>Per account, after a 7-day free trial. Find your first zombie before you pay a cent — manage or cancel your plan any time from the extension.</p>
+    <a class="btn" href="https://addons.mozilla.org/en-US/firefox/addon/zombie-subscription-tracker/">Add to Firefox</a>
+  </div>
+</main>
+
+<footer>
+  <div class="foot">
+    <span>Zombie Subscription Tracker</span>
+    <span class="spacer"></span>
+    <a href="https://gdubrobb-bit.github.io/zombie-subscription-tracker/">Privacy Policy</a>
+    <a href="https://github.com/gdubrobb-bit/zombie-subscription-tracker">GitHub</a>
+    <a href="mailto:gdubrobb@proton.me">gdubrobb@proton.me</a>
+  </div>
+</footer>
+
+</body>
+</html>
