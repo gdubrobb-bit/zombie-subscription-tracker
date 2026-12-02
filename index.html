@@ -18,7 +18,10 @@
 <body>
 <main>
   <h1>Privacy Policy — Zombie Subscription Tracker</h1>
-  <p class="eff">Effective November 21, 2026</p>
+  <p class="eff">Effective November 21, 2026 · Updated December 2, 2026</p>
+
+  <h2>The short version</h2>
+  <p><strong>We collect your email, visited domain names, and active minutes while you're logged in.</strong> That is all the extension sends us — never full URLs, never page content. Collection stops the moment you log out or uninstall. Learn more about the product on the <a href="landing.html">Zombie Subscription Tracker page</a>.</p>
 
   <h2>What we collect</h2>
   <ul>
@@ -27,13 +30,34 @@
     <li>We do <strong>not</strong> collect keystrokes, screenshots, form inputs, browsing history while logged out, or any data from pages' content.</li>
   </ul>
 
-  <h2>Why</h2>
+  <h2>What we do NOT collect</h2>
+  <ul>
+    <li>No full URLs — domain names only (for example <em>salesforce.com</em>, not the specific pages you open on it).</li>
+    <li>No page titles or page content, and nothing you type into a page.</li>
+    <li>No keystrokes, screenshots, or form inputs.</li>
+    <li>No browsing history or telemetry while you are logged out of the extension.</li>
+  </ul>
+
+  <h2>Why we collect it</h2>
   <p>To show you which software tools are actively used, which paid subscriptions appear unused ("zombie subscriptions"), and which unapproved applications are in use (shadow IT).</p>
 
-  <h2>Where it goes</h2>
+  <h2>Where it goes and who can see it</h2>
   <p>Telemetry is sent over HTTPS to our API and stored in a Supabase database. Data is associated with your account ID and is only visible to you (and, in an organization deployment, to your organization's designated administrators — this must be disclosed to employees before installation).</p>
 
-  <h2>Your choices</h2>
+  <h2>Data collected automatically</h2>
+  <p>When the extension talks to our API, the request itself is transmitted over HTTPS like any web request. Our API and hosting infrastructure may record standard server and diagnostic log information (such as request timestamps and IP addresses) as part of operating and securing the service. We do not use these logs to track what you do inside web pages — the extension only ever sends the telemetry described above.</p>
+
+  <h2>Retention</h2>
+  <p>We keep your account information and telemetry while your account is active, so the extension can show your usage over time. If you delete your account or ask us to delete your data, we will delete the data associated with your account — just contact us at the address below.</p>
+
+  <h2>Security</h2>
+  <ul>
+    <li>All telemetry is sent over encrypted HTTPS connections to our API.</li>
+    <li>Sign-in is handled by Supabase authentication; we never see or store your password.</li>
+    <li>Your data is associated with your account ID and is only visible to you (and, in an organization deployment, to your organization's designated administrators).</li>
+  </ul>
+
+  <h2>Your rights and choices</h2>
   <ul>
     <li>Logging out of the extension stops all telemetry collection.</li>
     <li>Uninstalling the extension stops all collection immediately.</li>
@@ -41,7 +65,8 @@
   </ul>
 
   <h2>Contact</h2>
-  <p>Questions, data export, or deletion requests: <a href="mailto:gdubrobb@proton.me">gdubrobb@proton.me</a></p>
+  <p>Support contact — questions, data export, or deletion requests: <a href="mailto:gdubrobb@proton.me">gdubrobb@proton.me</a></p>
+  <p>Product page: <a href="landing.html">Zombie Subscription Tracker</a></p>
 </main>
 </body>
 </html>
